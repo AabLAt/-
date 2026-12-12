@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
 
 jobs:
@@ -22,12 +22,12 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      - name: Install deps
+      - name: Install dependencies
         run: npm install
 
-      - name: Add Android & sync
+      - name: Add Android platform & sync
         run: |
-          npx cap add android
+          if [ ! -d "android" ]; then npx cap add android; fi
           npx cap sync
 
       - name: Build debug APK
