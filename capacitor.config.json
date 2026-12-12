@@ -1,0 +1,7 @@
+{
+  "appId": "com.yingku.app",
+  "appName": "影库",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#070709" }
+}
